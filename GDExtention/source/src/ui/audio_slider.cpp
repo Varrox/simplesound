@@ -38,16 +38,25 @@ AudioSlider::~AudioSlider() {
 
 }
 
+void AudioSlider::_update_muted_volume() {
+    _muted_volume = Math::max(get_value(), MINIMUM_VOLUME + 1.0);
+}
+
 bool AudioSlider::get_muted() const {
     return _muted;
 }
 
 void AudioSlider::set_muted(bool p_muted) {
+    if (_muted == p_muted) return;
+    else if (!_muted) {
+        _update_muted_volume();
+    }
+
     _muted = p_muted;
 
-    set_value(p_muted ? MINIMUM_VOLUME : _muted_volume);
-
     float volume = p_muted ? MUTED_VOLUME : (float)_muted_volume;
+    
+    set_value(volume);
 
     AudioServer::get_singleton()->set_bus_volume_db(0, volume);
     AudioServer::get_singleton()->set_bus_mute(0, p_muted);
@@ -94,7 +103,7 @@ void AudioSlider::set_volume(double p_value) {
     AudioServer::get_singleton()->set_bus_volume_db(0, p_value);
     set_value(p_value);
 
-    _muted_volume = Math::max(get_value(), MINIMUM_VOLUME + 1.0);
+    _update_muted_volume();
 
     emit_signal("volume_changed", p_value);
 }
