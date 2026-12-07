@@ -3,6 +3,58 @@
 using namespace godot;
 
 void MediaController::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("play"), &MediaController::play);
+    ClassDB::bind_method(D_METHOD("pause"), &MediaController::pause);
+
+    ClassDB::bind_method(D_METHOD("toggle_playing_state"), &MediaController::toggle_playing_state);
+
+    ClassDB::bind_method(D_METHOD("get_playing"), &MediaController::get_playing);
+    ClassDB::bind_method(D_METHOD("set_playing", "p_playing"), &MediaController::set_playing);
+    
+    ClassDB::bind_method(D_METHOD("back"), &MediaController::back);
+    ClassDB::bind_method(D_METHOD("next"), &MediaController::next);
+
+    ClassDB::bind_method(D_METHOD("toggle_shuffle"), &MediaController::toggle_shuffle);
+
+    ClassDB::bind_method(D_METHOD("get_shuffled"), &MediaController::get_shuffled);
+    ClassDB::bind_method(D_METHOD("set_shuffled", "p_shuffled"), &MediaController::set_shuffled);
+    
+    ClassDB::bind_method(D_METHOD("toggle_loop"), &MediaController::toggle_loop);
+    
+    ClassDB::bind_method(D_METHOD("get_loop"), &MediaController::get_loop);
+    ClassDB::bind_method(D_METHOD("set_loop", "p_loop"), &MediaController::set_loop);
+    
+    ClassDB::bind_method(D_METHOD("get_time"), &MediaController::get_time);
+    ClassDB::bind_method(D_METHOD("set_time", "p_time"), &MediaController::set_time);
+    
+    ClassDB::bind_method(D_METHOD("get_total_time"), &MediaController::get_total_time);
+    ClassDB::bind_method(D_METHOD("set_total_time", "p_total_time"), &MediaController::set_total_time);
+    
+    ClassDB::bind_method(D_METHOD("get_play_button"), &MediaController::get_play_button);
+    ClassDB::bind_method(D_METHOD("set_play_button", "p_button"), &MediaController::set_play_button);
+    
+    ClassDB::bind_method(D_METHOD("get_back_button"), &MediaController::get_back_button);
+    ClassDB::bind_method(D_METHOD("set_back_button", "p_button"), &MediaController::set_back_button);
+    
+    ClassDB::bind_method(D_METHOD("get_next_button"), &MediaController::get_next_button);
+    ClassDB::bind_method(D_METHOD("set_next_button", "p_button"), &MediaController::set_next_button);
+    
+    ClassDB::bind_method(D_METHOD("get_loop_button"), &MediaController::get_loop_button);
+    ClassDB::bind_method(D_METHOD("set_loop_button", "p_button"), &MediaController::set_loop_button);
+    
+    ClassDB::bind_method(D_METHOD("get_shuffle_button"), &MediaController::get_shuffle_button);
+    ClassDB::bind_method(D_METHOD("set_shuffle_button", "p_button"), &MediaController::set_shuffle_button);
+    
+    ClassDB::bind_method(D_METHOD("get_progress_slider"), &MediaController::get_progress_slider);
+    ClassDB::bind_method(D_METHOD("set_progress_slider", "p_slider"), &MediaController::set_progress_slider);    
+
+    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "play_button", PROPERTY_HINT_RESOURCE_TYPE, Button::get_class_static()), "get_play_button", "set_play_button");
+    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "back_button", PROPERTY_HINT_RESOURCE_TYPE, Button::get_class_static()), "get_back_button", "set_back_button");
+    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "next_button", PROPERTY_HINT_RESOURCE_TYPE, Button::get_class_static()), "get_next_button", "set_next_button");
+    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "loop_button", PROPERTY_HINT_RESOURCE_TYPE, Button::get_class_static()), "get_loop_button", "set_loop_button");
+    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "shuffle_button", PROPERTY_HINT_RESOURCE_TYPE, Button::get_class_static()), "get_shuffle_button", "set_shuffle_button");
+    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "progress_slider", PROPERTY_HINT_RESOURCE_TYPE, HSlider::get_class_static()), "get_progress_slider", "set_progress_slider");
+
     ADD_SIGNAL(MethodInfo("back_pressed"));
     ADD_SIGNAL(MethodInfo("next_pressed"));
 
