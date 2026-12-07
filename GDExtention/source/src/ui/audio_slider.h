@@ -21,7 +21,8 @@ namespace godot {
         AudioSlider();
         ~AudioSlider();
 
-        bool is_muted() const;
+        bool get_muted() const;
+        void set_muted(bool p_muted);
 
         Button* get_mute_button() const;
         void set_mute_button(Button* p_button);
@@ -30,6 +31,7 @@ namespace godot {
         void unmute();
         void toggle_mute();
 
+        float get_volume() const;
         void set_volume(double p_value);
 
         const float MAXIUMUM_VOLUME = 0.0f;

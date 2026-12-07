@@ -6,8 +6,23 @@
 using namespace godot;
 
 void AudioSlider::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("get_muted"), &AudioSlider::get_muted);
+    ClassDB::bind_method(D_METHOD("set_muted", "p_muted"), &AudioSlider::set_muted);
+
+    ClassDB::bind_method(D_METHOD("get_mute_button"), &AudioSlider::get_mute_button);
+    ClassDB::bind_method(D_METHOD("set_mute_button", "p_button"), &AudioSlider::set_mute_button);
+
+    ClassDB::bind_method(D_METHOD("mute"), &AudioSlider::mute);
+    ClassDB::bind_method(D_METHOD("unmute"), &AudioSlider::unmute);
+    ClassDB::bind_method(D_METHOD("toggle_mute"), &AudioSlider::toggle_mute);
+
+    ClassDB::bind_method(D_METHOD("get_volume"), &AudioSlider::get_volume);
+    ClassDB::bind_method(D_METHOD("set_volume", "p_value"), &AudioSlider::set_volume);
+
     ADD_SIGNAL(MethodInfo("muted"));
     ADD_SIGNAL(MethodInfo("unmuted"));
+
+    ADD_SIGNAL(MethodInfo("volume_changed", PropertyInfo(Variant::FLOAT, "new_volume")));
 }
 
 AudioSlider::AudioSlider() {
@@ -23,8 +38,24 @@ AudioSlider::~AudioSlider() {
 
 }
 
-bool AudioSlider::is_muted() const {
+bool AudioSlider::get_muted() const {
     return _muted;
+}
+
+void AudioSlider::set_muted(bool p_muted) {
+    _muted = p_muted;
+
+    set_value(p_muted ? MINIMUM_VOLUME : _muted_volume);
+
+    float volume = p_muted ? MUTED_VOLUME : (float)_muted_volume;
+
+    AudioServer::get_singleton()->set_bus_volume_db(0, volume);
+    AudioServer::get_singleton()->set_bus_mute(0, p_muted);
+
+    _update_mute_button_icon();
+
+    emit_signal(p_muted ? "muted" : "unmuted");
+    emit_signal("volume_changed", get_value());
 }
 
 Button* AudioSlider::get_mute_button() const {
@@ -36,47 +67,34 @@ void AudioSlider::set_mute_button(Button* p_button) {
 }
 
 void AudioSlider::mute() {
-    _muted = true;
-
-    set_value(MINIMUM_VOLUME);
-
-    AudioServer::get_singleton()->set_bus_volume_db(0, MUTED_VOLUME);
-    AudioServer::get_singleton()->set_bus_mute(0, true);
-
-    _update_mute_button_icon();
+    set_muted(true);
 }
 
 void AudioSlider::unmute() {
-    _muted = false;
-
-    set_value(_muted_volume);
-
-    AudioServer::get_singleton()->set_bus_volume_db(0, (float)_muted_volume);
-    AudioServer::get_singleton()->set_bus_mute(0, false);
-
-    _update_mute_button_icon();
+    set_muted(false);
 }
 
 void AudioSlider::toggle_mute() {
-    if (_muted) {
-        unmute();
-    }
-    else {
-        mute();
-    }
+    set_muted(!_muted);
+}
+
+float AudioSlider::get_volume() const {
+    return _muted ? MUTED_VOLUME : get_value();
 }
 
 void AudioSlider::set_volume(double p_value) {
     if(p_value <= MINIMUM_VOLUME) {
         mute();
+        return;
     }
     else if(_muted) {
         unmute();
     }
-    else {
-        AudioServer::get_singleton()->set_bus_volume_db(0, p_value);
-        set_value(p_value);
+    
+    AudioServer::get_singleton()->set_bus_volume_db(0, p_value);
+    set_value(p_value);
 
-        _muted_volume = Math::max(get_value(), MINIMUM_VOLUME + 1.0);
-    }
+    _muted_volume = Math::max(get_value(), MINIMUM_VOLUME + 1.0);
+
+    emit_signal("volume_changed", p_value);
 }
