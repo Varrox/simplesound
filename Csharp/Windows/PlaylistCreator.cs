@@ -1,4 +1,5 @@
 using Godot;
+using System;
 using System.Collections.Generic;
 
 public partial class PlaylistCreator : ThemeWindow {
@@ -34,7 +35,7 @@ public partial class PlaylistCreator : ThemeWindow {
 		cancel_button.ButtonUp += Cancel;
 	}
 
-	public void Clear() {
+    public void Clear() {
         playlist_name_field.value = "";
 
         foreach (Node child in track_path_display_container.GetChildren()) {
@@ -104,6 +105,11 @@ public partial class PlaylistCreator : ThemeWindow {
                 GD.PushError($"{path} is not a valid audio file, it cannot be added to this playlist.");
 			}
 		}
+    }
+
+	public void Submit()
+    {
+        Submit(false);
     }
 
 	public void Submit(bool cancelled = false) {

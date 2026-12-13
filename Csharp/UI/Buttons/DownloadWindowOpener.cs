@@ -10,7 +10,7 @@ public partial class DownloadWindowOpener : Button {
         Main.instance.Pause();
 
         DownloadWindow download_window = (DownloadWindow)ApplicationManager.GetSceneResource("download_window").Instantiate();
-        GetTree().Root.AddChid(download_window);
+        GetTree().Root.AddChild(download_window);
 
         download_window.Open();
 		

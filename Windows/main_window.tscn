@@ -307,7 +307,7 @@ script = ExtResource("30_xrbbi")
 background_texture_rect = NodePath("../../../../../../Background/Background")
 text_container = NodePath("../Text")
 
-[node name="Settings" type="Button" parent="Interface/Top Bar/MarginContainer/HBoxContainer/Right" unique_id=501507118 node_paths=PackedStringArray("window")]
+[node name="Settings" type="Button" parent="Interface/Top Bar/MarginContainer/HBoxContainer/Right" unique_id=501507118]
 custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 tooltip_text = "Opens settings menu."
@@ -316,7 +316,6 @@ icon = ExtResource("33_xqlq7")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("32_mmy12")
-window = NodePath("Window")
 
 [node name="Window" parent="Interface/Top Bar/MarginContainer/HBoxContainer/Right/Settings" unique_id=874625055 instance=ExtResource("33_25o3l")]
 visible = false
@@ -504,6 +503,8 @@ theme_override_constants/margin_bottom = 5
 
 [node name="Track Display" parent="Interface/Content/Main Content" unique_id=72923922 instance=ExtResource("28_pojro")]
 layout_mode = 2
+total_items = 0
+item_height = 60
 
 [node name="Player" type="ColorRect" parent="Interface" unique_id=930252818]
 custom_minimum_size = Vector2(0, 108)

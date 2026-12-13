@@ -10,7 +10,7 @@ public partial class SettingsOpener : Button {
         Main.instance.Pause();
 
         DownloadWindow settings_window = (DownloadWindow)ApplicationManager.GetSceneResource("settings_window").Instantiate();
-        GetTree().Root.AddChid(settings_window);
+        GetTree().Root.AddChild(settings_window);
 
         settings_window.Open();
 		
